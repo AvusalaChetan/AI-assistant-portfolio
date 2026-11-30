@@ -1,11 +1,14 @@
 import Groq from "groq-sdk";
 import {portfolioContext} from "../data/context";
 import {config} from "../config/config";
-import { Message } from "../types/types";
+
+type Message = {
+  role: "user" | "assistant";
+  content: string;
+};
 
 const client = new Groq({apiKey: config.GROQ_API_KEY});
 
- 
 export async function askAI(messages: Message[]): Promise<string> {
   try {
     const response = await client.chat.completions.create({
